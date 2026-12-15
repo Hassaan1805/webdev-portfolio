@@ -252,9 +252,9 @@ h2 .m{color:var(--dim)}
 .ed-top i{width:11px;height:11px;border-radius:50%;background:#333}
 .ed-top i:nth-child(1){background:#ff5f57}.ed-top i:nth-child(2){background:#febc2e}.ed-top i:nth-child(3){background:#28c840}
 .ed-top .tc{margin-left:auto;color:var(--lime)}
-.ed-split{display:grid;grid-template-columns:1.05fr 1fr;min-height:360px}
+.ed-split{display:grid;grid-template-columns:1.05fr 1fr}
 @media(max-width:860px){.ed-split{grid-template-columns:1fr}}
-.code{position:relative;padding:22px 0;font:400 13.5px/1.75 JetBrains Mono,monospace;color:#cfd3ff;border-right:1px solid var(--line);overflow:hidden}
+.code{position:relative;padding:22px 0;min-height:calc(10 * 1.75em + 44px);font:400 13.5px/1.75 JetBrains Mono,monospace;color:#cfd3ff;border-right:1px solid var(--line);overflow:hidden}
 .code .ln{display:flex;white-space:pre;min-height:1.75em}
 .code .ln b{width:46px;flex:none;text-align:right;padding-right:16px;color:rgba(255,255,255,.2);font-weight:400}
 .code .ln.cur{background:rgba(124,92,255,.08)}
@@ -270,7 +270,7 @@ h2 .m{color:var(--dim)}
 .pg{border-radius:8px;opacity:0;transform:translateY(14px) scale(.98);transition:all .6s var(--ease)}
 .pg.on{opacity:1;transform:none}
 .pg.nav{height:12px;width:40%;background:rgba(255,255,255,.2)}
-.pg.hero{height:70px;background:linear-gradient(135deg,var(--violet),var(--pink))}
+.pg.ph{height:70px;background:linear-gradient(135deg,var(--violet),var(--pink))}
 .pg.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;background:none}
 .pg.row span{height:54px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .pg.btn{height:26px;width:34%;background:#fff;border-radius:999px}
@@ -513,7 +513,7 @@ footer a:hover{color:#fff}
           <div class="browser">
             <div class="bar"><i></i><i></i><i></i><span class="url">yourbrand.com</span></div>
             <div class="page" id="page">
-              <div class="pg nav"></div><div class="pg hero"></div>
+              <div class="pg nav"></div><div class="pg ph"></div>
               <div class="pg row"><span></span><span></span><span></span></div>
               <div class="pg btn"></div>
             </div>
