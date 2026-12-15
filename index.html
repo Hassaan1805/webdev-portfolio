@@ -241,6 +241,7 @@ h2 .m{color:var(--dim)}
 .card .meta{display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
 .card h4{font-size:17px;font-weight:700;letter-spacing:-.02em}
 .card .tag{font:500 11px JetBrains Mono,monospace;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.card .desc{font-size:14px;line-height:1.55;color:rgba(255,255,255,.64);margin-top:10px;max-width:56ch}
 .card .arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .4s var(--ease)}
 .card:hover .arrow{background:#fff;color:#000;transform:rotate(-45deg)}
 .empty{grid-column:1/-1;position:relative;border:1px dashed rgba(255,255,255,.18);border-radius:26px;padding:clamp(40px,6vw,80px) 24px;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 0%,rgba(124,92,255,.14),transparent 60%)}
@@ -639,11 +640,15 @@ footer a:hover{color:#fff}
 
 /* Projects: leave empty to show the "coming soon" state.
    Example:
-   { t:'Project name', tag:'Next.js · Supabase', img:'assets/project.jpg', url:'https://…', wide:true }
+   { t:'Project name', tag:'Next.js · Supabase', d:'One or two sentences about the project.', img:'assets/project.jpg', url:'https://…', wide:true }
 */
 const projects = [
-  { t:'Sanderling Dental Care', tag:'Next.js 16 · Tailwind v4 · Dental clinic', img:'assets/sanderling-dental.webp', url:'https://sanderling-clinic.vercel.app/', wide:true },
-  { t:'Total Solution UAE', tag:'Next.js · Tailwind · Contracting & maintenance', img:'assets/total-solution.webp', url:'https://industrial-business-website-templat-psi.vercel.app/', wide:true },
+  { t:'Sanderling Dental Care', tag:'Next.js 16 · Tailwind v4 · Dental clinic',
+    d:'A booking-focused website template for dental clinics. Online booking with email and WhatsApp, a page for every treatment, and local SEO built in. One config file rebrands it for a new clinic.',
+    img:'assets/sanderling-dental.webp', url:'https://sanderling-clinic.vercel.app/', wide:true },
+  { t:'Total Solution UAE', tag:'Next.js · Tailwind · Contracting & maintenance',
+    d:'Website for a UAE contracting company covering commercial kitchens, HVAC, steel fabrication, cold rooms and food trucks. A full-screen service slider leads into clear sections for each line of work.',
+    img:'assets/total-solution.webp', url:'https://industrial-business-website-templat-psi.vercel.app/', wide:true },
 ];
 
 /* Client reviews: add REAL testimonials only (with the client's permission).
@@ -739,7 +744,7 @@ const grid=document.getElementById('grid');
 if(projects.length){
   grid.innerHTML=projects.map((p,i)=>`<a class="card reveal ${p.wide?'wide':''}" href="${p.url||'#'}" target="_blank" rel="noopener" style="transition-delay:${(i%3)*.08}s">
     <div class="img"><img src="${p.img}" alt="${p.t}" loading="lazy"></div>
-    <div class="meta"><div><h4>${p.t}</h4><div class="tag">${p.tag}</div></div><span class="arrow">→</span></div>
+    <div class="meta"><div><h4>${p.t}</h4><div class="tag">${p.tag}</div>${p.d?`<p class="desc">${p.d}</p>`:''}</div><span class="arrow">→</span></div>
     <div class="shine"></div></a>`).join('');
   grid.querySelectorAll('.card').forEach(c=>{
     c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(900px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg) translateY(-4px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
